@@ -1,0 +1,39 @@
+Clear
+Set DefaultBaseFrequency=60
+
+! 1. 69 kV Equivalent Source & 10 MVA 69/12.47 kV Substation Transformer
+New Circuit.DistProj Bus1=SrcBus BasekV=69 pu=1.04 MVAsc3=500 MVAsc1=450 X1R1=10 X0R0=10
+
+New Transformer.SubXF Phases=3 Windings=2 Xhl=8 %LoadLoss=0.45
+~ Wdg=1 Bus=SrcBus kV=69   kVA=10000 conn=delta
+~ Wdg=2 Bus=Bus_Sub kV=12.47 kVA=10000 conn=wye
+
+! 2. Overhead ACSR Line Code (per km)
+New Linecode.ACSR_336 nphases=3 R1=0.19 X1=0.38 R0=0.42 X0=1.05 Units=km
+
+! 3. Feeder A (Commercial / Light Industrial - 3.2 km)
+New Line.Line_Sub_A1 Phases=3 Bus1=Bus_Sub Bus2=Bus_A1 Linecode=ACSR_336 Length=0.8 Units=km
+New Line.Line_A1_A2  Phases=3 Bus1=Bus_A1  Bus2=Bus_A2 Linecode=ACSR_336 Length=1.0 Units=km
+New Line.Line_A2_A3  Phases=3 Bus1=Bus_A2  Bus2=Bus_A3 Linecode=ACSR_336 Length=1.4 Units=km
+
+! 4. Feeder B (Residential / Mixed - 4.5 km)
+New Line.Line_Sub_B1 Phases=3 Bus1=Bus_Sub Bus2=Bus_B1 Linecode=ACSR_336 Length=1.2 Units=km
+New Line.Line_B1_B2  Phases=3 Bus1=Bus_B1  Bus2=Bus_B2 Linecode=ACSR_336 Length=1.6 Units=km
+New Line.Line_B2_B3  Phases=3 Bus1=Bus_B2  Bus2=Bus_B3 Linecode=ACSR_336 Length=1.7 Units=km
+
+! 5. Base Case Loads (Model=1 is Constant P, Q)
+New Load.Load_A1 Bus1=Bus_A1 Phases=3 kV=12.47 kW=1200 kvar=743  Model=1
+New Load.Load_A2 Bus1=Bus_A2 Phases=3 kV=12.47 kW=1500 kvar=1047 Model=1
+New Load.Load_A3 Bus1=Bus_A3 Phases=3 kV=12.47 kW=900  kvar=486  Model=1
+
+New Load.Load_B1 Bus1=Bus_B1 Phases=3 kV=12.47 kW=800  kvar=387  Model=1
+New Load.Load_B2 Bus1=Bus_B2 Phases=3 kV=12.47 kW=1100 kvar=594  Model=1
+New Load.Load_B3 Bus1=Bus_B3 Phases=3 kV=12.47 kW=1000 kvar=593  Model=1
+
+! 6. Future Scenario Elements (Enabled via Python for Scenario Sweeps)
+New Load.Load_B3_Add Bus1=Bus_B3 Phases=3 kV=12.47 kW=1500 kvar=726 Model=1 Enabled=no
+New Capacitor.Cap_B2 Bus1=Bus_B2 Phases=3 kV=12.47 kvar=600 Enabled=no
+
+Set VoltageBases=[69, 12.47]
+CalcVoltageBases
+Solve
