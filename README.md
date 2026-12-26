@@ -18,17 +18,18 @@ Steady-state power-flow, loss, and reactive-compensation benchmark of a **10 MVA
 
 ## How to Run
 1. **OpenDSS (Python):** Run `opendss/run_scenarios.py` in an environment with `dss_python`, `pandas`, and `matplotlib`.
-2. **MATLAB / Simulink:** Run `setup_params.m` to initialize workspace parameters, then run `run_simulink_scenarios.m` to see plots and other results.
+2. **MATLAB/Simulink:** Run `setup_params.m` to initialize workspace parameters, then run `run_simulink_scenarios.m` to see plots and other results.
 
 ## OpenDSS Results
-- [Results Table (CSV)](opendss/results/scenario_results.csv)
+- [Link to Results Table](opendss/results/scenario_results.csv)
+
 ![Feeder A Voltage Profile](opendss/results/feeder_a_voltage_profile.png)
 ![Feeder B Voltage Profile](opendss/results/feeder_b_voltage_profile.png)
 ![System Losses Comparison](opendss/results/system_losses_comparison.png)
 
 ## MATLAB/Simulink Results
 ![Results Table](simulink/results/results_table.png)
-- [Published Script with Plots)](simulink/results/published_results.pdf)
+- [Link to Published Script with Plots](simulink/results/published_results.pdf)
 
 ## Conclusions from OpenDSS Results
 - **Load addition (1 → 2):** Adding `+1.5 MW` at `Bus_B3` raises substation real power by **+1,534.3 kW** (6,589.2 → 8,123.5 kW) and reactive demand by **+1,082.8 kvar** (4,450.0 → 5,532.8 kvar), driving active losses up **+76.17 kW (+85.4%)** to **165.39 kW (2.04%)** and pulling `bus_b3` down **-0.0285 pu** from **0.9710 pu** to **0.9425 pu** (below the 0.95 pu ANSI Range A floor).
