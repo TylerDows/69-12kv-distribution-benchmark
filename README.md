@@ -3,6 +3,7 @@
 Steady-state power-flow, loss, and reactive-compensation benchmark of a **10 MVA, 69/12.47 kV substation** feeding two 3-phase `ACSR_336` distribution feeders (**Feeder A** and **Feeder B**), evaluated against **ANSI C84.1 Range A** voltage limits (`0.95–1.05 pu`) using **OpenDSS (Python)**, **MATLAB/Simulink**, and **AutoCAD**.
 
 ## Overview & Scenarios
+![Single Line Diagram](drawings/single_line_diagram.png)
 - **Substation & Conductors:** 69 kV equivalent source, 10 MVA 69/12.47 kV transformer (`Xhl = 8%`, `%LoadLoss = 0.45`), `ACSR_336` overhead line code.
 - **Feeders:** Feeder A (commercial/light industrial, 3.2 km) and Feeder B (residential/mixed, 4.5 km).
 - **Scenarios:**
